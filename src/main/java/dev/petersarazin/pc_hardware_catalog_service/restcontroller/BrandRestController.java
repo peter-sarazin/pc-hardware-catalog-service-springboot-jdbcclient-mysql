@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping( "/api/brand")
+@RequestMapping( "/brand")
 public class BrandRestController {
     Logger logger = LoggerFactory.getLogger( BrandRestController.class);
 
