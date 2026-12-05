@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class BrandRepositoryImpl implements BrandRepository {
@@ -23,5 +24,13 @@ public class BrandRepositoryImpl implements BrandRepository {
         return jdbcClient.sql(sql)
                 .query(Brand.class)
                 .list();
+    }
+
+    @Override
+    public Optional<Brand> findById(int brandId) {
+        return jdbcClient.sql("select * from brand where brand_id = :brandId")
+                .param( "brandId", brandId)
+                .query(Brand.class)
+                .optional();
     }
 }
